@@ -1,0 +1,253 @@
+*{
+    margin: 0;
+}
+
+body{
+    font-family: "Roboto", sans-serif;
+}
+
+.navbar{
+    width: 100%;
+    height: 50px;
+    background-color: black;
+}
+
+.navbar-container{
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    height: 100%;
+    color: white;
+    font-family: 'Sen', sans-serif;
+}
+
+.menu-container{
+    justify-content: flex-start;
+}
+
+.menu-list{
+    display: flex;
+    list-style: none;
+}
+
+.menu-list-item{
+    margin-right: 30px;
+    font-weight: bold;
+}
+
+.searchbar-container{
+    flex: 1;
+    justify-content: center;
+}
+
+.profile-container{
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.profile-picture{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-text{
+    font-weight: bold;
+}
+
+.toggle{
+    width: 40px;
+    height: 20px;
+    background-color: white;
+    border-radius: 30px;
+    margin-left: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative;
+}
+
+.toggle-ball{
+    width: 18px;
+    height: 18px;
+    background-color: black;
+    position: absolute;
+    right: 1px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s ease all;
+}
+
+.container{
+    background-color: #151515;
+    min-height: calc(100vh - 50px);
+    color: white;
+}
+
+.featured-content{
+    height: 40vh;
+    background-color: red;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515);
+    padding: 30px 60px;
+    display: flex;
+}
+
+.featured-title{
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    transition: all 0.2s ease-in-out;
+    border-radius: 10px;
+}
+
+.featured-title:hover{
+    transform: scale(1.05);
+}
+
+.featured-desc{
+    width: 500px;
+    color: lightgray;
+    margin: 20px;
+}
+
+.movie-list-container{
+    padding: 30px;
+}
+
+.movie-list-wrapper{
+    position: relative;
+    overflow: hidden;
+}
+
+.movie-list{
+    display: flex;
+    align-items: center;
+    height: 360px;
+    padding: 0 60px;
+    transform: translateX(0);
+    transition: all 0.2s ease-in-out;
+}
+
+.movie-list-item{
+    margin-right: 24px;
+}
+
+.movie-list-item:hover .movie-list-item-img{
+    transform: scale(1.05);
+}
+
+.movie-list-item-img{
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+    transition: all 0.2s ease-in-out;
+    border-radius: 10px;
+}
+
+.arrow-left{
+    width: 180px;
+    height: 240px;
+    position: absolute;
+    top: 60px;
+    left: -60px;
+}
+
+.arrow-right{
+    width: 180px;
+    height: 240px;
+    position: absolute;
+    top: 60px;
+    right: -60px;
+}
+
+.container.active{
+    background-color: white;
+}
+
+.movie-list-title.active{
+    color: black;
+}
+
+.navbar-container.active{
+    background-color: white;
+    color: black;
+}
+
+.toggle.active{
+    background-color: black;
+}
+
+.toggle-ball.active{
+    background-color: white;
+    transform: translateX(-20px);
+}
+
+.featured-content.active{
+    background-color: aqua;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), #FFFFFF);
+}
+
+.featured-desc.active{
+    color: black;
+}
+
+.icon-dropdown{
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-image: url('assets/icons/arrow_drop_down.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+  margin-left: -10px;
+}
+
+.icon-moon{
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-image: url('assets/icons/moon.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+
+.icon-sun{
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-image: url('assets/icons/sun.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+
+.icon-arrow-left{
+  display: inline-block;
+  background-image: url('assets/icons/arrow_left.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+
+.icon-arrow-right{
+  display: inline-block;
+  background-image: url('assets/icons/arrow_right.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+
+@media only screen and (max-width: 940px){
+    .menu-container{
+        display:none;
+    }
+}
