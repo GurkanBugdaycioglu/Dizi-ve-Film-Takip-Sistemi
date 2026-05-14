@@ -18,7 +18,7 @@ class MovieRemoteDataSourceImpl extends MovieRemoteDataSource {
 
   @override
   Future<List<MovieModel>> getTrending() async {
-    final response = await _client.get('trending/movie/day');
+    final response = await _client.get('trending/movie/week');
     final movies = MoviesResultModel.fromJson(response).movies;
     if(kDebugMode){
       print(movies);

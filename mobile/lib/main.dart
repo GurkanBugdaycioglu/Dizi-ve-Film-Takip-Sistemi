@@ -1,15 +1,31 @@
+import 'package:dartz_plus/dartz_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
 import 'package:mobile/data/core/api_client.dart';
 import 'package:mobile/data/data_sources/movie_remote_data_source.dart';
+import 'package:mobile/data/repositories/movie_repository_impl.dart';
+import 'package:mobile/domain/entities/app_error.dart';
+import 'package:mobile/domain/entities/movie_entity.dart';
+import 'package:mobile/domain/entities/no_params.dart';
+import 'package:mobile/domain/repositories/movie_repository.dart';
+import 'package:mobile/domain/usecases/get_trending.dart';
 
-void main() {
+Future<void> main() async {
   ApiClient apiClient = ApiClient(Client());
   MovieRemoteDataSource dataSource = MovieRemoteDataSourceImpl(apiClient);
-  dataSource.getTrending();
-  dataSource.getPopular();
-  dataSource.getPlayingNow();
-  dataSource.getComingSoon();
+  MovieRepository movieRepository = MovieRepositoryImpl(dataSource);
+  GetTrending getTrending = GetTrending(movieRepository);
+  final Either<AppError, List<MovieEntity>> eitherResponse = await getTrending(NoParams());
+  eitherResponse.fold(
+    (l) {
+      debugPrint('error');
+      debugPrint(l.toString());
+    },
+    (r) {
+      debugPrint('list of movies');
+      debugPrint(r.toString());
+    },
+  );
   runApp(MyApp());
 }
 
@@ -23,7 +39,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: MyHomePage(title: 'Flutter Demo Home Page'),
+      home: Container(),
     );
   }
 }
