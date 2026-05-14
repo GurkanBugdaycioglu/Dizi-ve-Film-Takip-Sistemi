@@ -1,0 +1,7 @@
+class ApiConstants {
+  ApiConstants._();
+
+  static const String baseurl = "https://api.themoviedb.org/3/";
+  static const String apikey = "";
+  static const String baseimageurl = "https://image.tmdb.org/t/p/w500";
+}

@@ -1,0 +1,1 @@
+To run this app, remove the ".example" from "api_constants.dart.example" a file at "mobile/lib/data/core/" and add your tmdb api key in the empty place within it
