@@ -12,7 +12,7 @@ class MovieTabbedWidget extends StatefulWidget {
   const MovieTabbedWidget({super.key});
 
   @override
-  _MovieTabbedWidgetState createState() => _MovieTabbedWidgetState();
+  State<MovieTabbedWidget> createState() => _MovieTabbedWidgetState();
 }
 
 class _MovieTabbedWidgetState extends State<MovieTabbedWidget>

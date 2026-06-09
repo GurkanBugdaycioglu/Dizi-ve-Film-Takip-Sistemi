@@ -5,5 +5,7 @@
     "about": "Hakkında",
     "popular": "POPÜLER",
     "now": "YENİ",
-    "soon": "YAKINDA"
+    "soon": "YAKINDA",
+    "okay": "Tamam",
+    "aboutDescription": "Bu ürün TMDb API'sini kullanmaktadır ancak TMDb tarafından onaylanmamış veya sertifikalandırılmamıştır. Bu uygulama eğitim amaçlı geliştirilmiştir."
 }

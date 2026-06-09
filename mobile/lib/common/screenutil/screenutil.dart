@@ -172,6 +172,7 @@ class ScreenUtil {
     FontSizeResolver? fontSizeResolver,
   }) {
     return ScreenUtil.ensureScreenSize().then((_) {
+      if (!context.mounted) return;
       return init(
         context,
         designSize: designSize,

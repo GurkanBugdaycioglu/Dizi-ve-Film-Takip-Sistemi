@@ -18,7 +18,7 @@ class MoviePageView extends StatefulWidget {
   }) : assert(initialPage >= 0, 'initialPage cannot be less than 0');
 
   @override
-  _MoviePageViewState createState() => _MoviePageViewState();
+  State<MoviePageView> createState() => _MoviePageViewState();
 }
 
 class _MoviePageViewState extends State<MoviePageView> {

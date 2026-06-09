@@ -8,7 +8,9 @@ import 'package:mobile/common/extensions/string_extensions.dart';
 import 'package:mobile/presentation/blocs/language/language_bloc.dart';
 import 'package:mobile/presentation/journeys/drawer/navigation_expanded_list_item.dart';
 import 'package:mobile/presentation/journeys/drawer/navigation_list_item.dart';
+import 'package:mobile/presentation/widgets/app_dialog.dart';
 import 'package:mobile/presentation/widgets/logo.dart';
+import 'package:wiredash/wiredash.dart';
 
 class NavigationDrawer extends StatelessWidget {
   const NavigationDrawer({super.key});
@@ -53,13 +55,34 @@ class NavigationDrawer extends StatelessWidget {
             ),
             NavigationListItem(
               title: TranslationConstants.feedback.t(context),
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).pop();
+                Wiredash.of(context).show();
+              },
             ),
             NavigationListItem(
               title: TranslationConstants.about.t(context),
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).pop();
+                _showDialog(context);
+              },
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  void _showDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AppDialog(
+        title: TranslationConstants.about,
+        description: TranslationConstants.aboutDescription,
+        buttonText: TranslationConstants.okay,
+        image: Image.asset(
+          'assets/pngs/tmdb_logo.png',
+          height: Sizes.p32.h.toDouble(),
         ),
       ),
     );
