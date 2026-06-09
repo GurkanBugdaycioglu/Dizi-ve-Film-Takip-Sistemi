@@ -12,6 +12,7 @@ class Sizes {
   static const double p12 = 12.0;
   static const double p14 = 14.0;
   static const double p16 = 16.0;
+  static const double p18 = 18.0;
   static const double p20 = 20.0;
   static const double p24 = 24.0;
   static const double p28 = 28.0;
@@ -28,4 +29,5 @@ class Sizes {
   static const double p192 = 192.0;
   static const double p224 = 224.0;
   static const double p256 = 256.0;
+  static const double p300 = 300.0;
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mobile/common/constants/size_constants.dart';
 import 'package:mobile/common/extensions/size_extensions.dart';
+import 'package:mobile/common/extensions/string_extensions.dart';
 import 'package:mobile/presentation/themes/theme_text.dart';
 import 'package:mobile/presentation/themes/theme_color.dart';
 
@@ -31,7 +32,7 @@ class TabTitleWidget extends StatelessWidget {
           ),
         ),
         child: Text(
-          title,
+          title.t(context),
           style: isSelected
               ? Theme.of(context).textTheme.royalBlueSubtitle1
               : Theme.of(context).textTheme.titleMedium,
