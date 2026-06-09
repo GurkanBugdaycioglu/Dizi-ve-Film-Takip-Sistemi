@@ -15,21 +15,18 @@ class MovieCarouselBloc extends Bloc<MovieCarouselEvent, MovieCarouselState> {
   MovieCarouselBloc({
     required this.getTrending,
     required this.movieBackdropBloc,
-  }) : super(MovieCarouselInitial());
-
-  @override
-  Stream<MovieCarouselState> mapEventToState(MovieCarouselEvent event) async* {
-    if (event is CarouselLoadEvent) {
+  }) : super(MovieCarouselInitial()) {
+    on<CarouselLoadEvent>((event, emit) async {
       final moviesEither = await getTrending(NoParams());
-      yield moviesEither.fold((l) => MovieCarouselError(), (movies) {
+
+      moviesEither.fold((failure) => emit(MovieCarouselError()), (movies) {
         movieBackdropBloc.add(
           MovieBackdropChangedEvent(movies[event.defaultIndex]),
         );
-        return MovieCarouselLoaded(
-          movies: movies,
-          defaultIndex: event.defaultIndex,
+        emit(
+          MovieCarouselLoaded(movies: movies, defaultIndex: event.defaultIndex),
         );
       });
-    }
+    });
   }
 }

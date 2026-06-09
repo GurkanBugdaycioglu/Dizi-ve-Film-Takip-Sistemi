@@ -9,7 +9,7 @@ typedef FontSizeResolver = double Function(num fontSize, ScreenUtil instance);
 
 class ScreenUtil {
   static const Size defaultSize = Size(414, 896);
-  static ScreenUtil _instance = ScreenUtil._();
+  static final ScreenUtil _instance = ScreenUtil._();
 
   static bool Function() _enableScaleWH = () => true;
   static bool Function() _enableScaleText = () => true;
@@ -73,9 +73,7 @@ class ScreenUtil {
     binding.deferFirstFrame();
 
     await Future.doWhile(() {
-      if (window == null) {
-        window = binding.platformDispatcher.implicitView;
-      }
+      window ??= binding.platformDispatcher.implicitView;
 
       if (window == null || window!.physicalSize.isEmpty) {
         return Future.delayed(duration, () => true);

@@ -2,15 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile/common/constants/size_constants.dart';
 import 'package:mobile/common/extensions/size_extensions.dart';
+import 'package:mobile/presentation/themes/theme_color.dart';
 
 class ThemeText {
   const ThemeText._();
 
   static TextTheme get _poppinsTextTheme => GoogleFonts.poppinsTextTheme();
-  static TextStyle get _whiteHeadLine6 =>
+  static TextStyle get _whiteTitleLarge => /*HeadLine6*/
       (_poppinsTextTheme.titleLarge ?? const TextStyle()).copyWith(
         fontSize: Sizes.p20.sp.toDouble(),
         color: Colors.white,
       );
-  static TextTheme getTextTheme() => TextTheme(titleLarge: _whiteHeadLine6);
+  static TextStyle get whiteTitleMedium => /*SubTitle1*/
+      (_poppinsTextTheme.titleMedium ?? const TextStyle()).copyWith(
+        fontSize: Sizes.p16.sp.toDouble(),
+        color: Colors.white,
+      );
+
+  static TextStyle get whiteBodyMedium => /*BodyText2*/
+      (_poppinsTextTheme.bodyMedium ?? const TextStyle()).copyWith(
+        color: Colors.white,
+        fontSize: Sizes.p14.sp.toDouble(),
+        wordSpacing: 0.25,
+        letterSpacing: 0.25,
+        height: 1.5,
+      );
+  static TextTheme getTextTheme() => TextTheme(
+    titleLarge: _whiteTitleLarge,
+    titleMedium: whiteTitleMedium,
+    bodyMedium: whiteBodyMedium,
+  );
+}
+
+extension ThemeTextExtension on TextTheme {
+  TextStyle get royalBlueSubtitle1 => (titleMedium ?? const TextStyle())
+      .copyWith(color: AppColor.royalBlue, fontWeight: FontWeight.w600);
 }

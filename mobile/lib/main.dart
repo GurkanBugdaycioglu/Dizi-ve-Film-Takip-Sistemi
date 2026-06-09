@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile/di/get_it.dart' as getIt;
+import 'package:mobile/di/get_it.dart' as get_it;
 import 'package:mobile/presentation/journeys/home/home_screen.dart';
 import 'package:mobile/presentation/movie_app.dart';
 
@@ -12,7 +12,7 @@ void main() {
   unawaited(
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
   );
-  unawaited(getIt.init());
+  unawaited(get_it.init());
   runApp(MovieApp());
 }
 

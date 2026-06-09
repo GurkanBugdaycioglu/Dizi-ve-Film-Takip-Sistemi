@@ -10,6 +10,8 @@ import 'package:mobile/data/core/api_constants.dart';
 import 'package:mobile/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
 
 class MovieBackdropWidget extends StatelessWidget {
+  const MovieBackdropWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return FractionallySizedBox(

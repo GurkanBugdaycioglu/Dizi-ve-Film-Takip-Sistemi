@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:mobile/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
 
 class MovieDataWidget extends StatelessWidget {
+  const MovieDataWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<MovieBackdropBloc, MovieBackdropState>(
