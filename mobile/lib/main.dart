@@ -1,88 +1,38 @@
 import 'dart:async';
 
-import 'package:dartz_plus/dartz_plus.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mobile/di/get_it.dart' as getIt;
-import 'package:mobile/domain/entities/app_error.dart';
-import 'package:mobile/domain/entities/movie_entity.dart';
-import 'package:mobile/domain/entities/no_params.dart';
-import 'package:mobile/domain/usecases/get_trending.dart';
+import 'package:mobile/presentation/journeys/home/home_screen.dart';
+import 'package:mobile/presentation/movie_app.dart';
 
-Future<void> main() async {
-  unawaited(getIt.init());
-  GetTrending getTrending = getIt.getItInstance<GetTrending>();
-  final Either<AppError, List<MovieEntity>> eitherResponse = await getTrending(NoParams());
-  eitherResponse.fold(
-    (l) {
-      debugPrint('error');
-      debugPrint(l.toString());
-    },
-    (r) {
-      debugPrint('list of movies');
-      debugPrint(r.toString());
-    },
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  unawaited(
+    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
   );
-  runApp(MyApp());
+  unawaited(getIt.init());
+  runApp(MovieApp());
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
+      title: 'Movie App',
+      debugShowCheckedModeBanner: false,
+      // 💡 This block tells the Windows engine to listen to mouse drags as touch inputs
+      scrollBehavior: const MaterialScrollBehavior().copyWith(
+        dragDevices: {
+          PointerDeviceKind.touch, // Hand tracking (Mobile)
+          PointerDeviceKind.mouse, // 👈 THIS UNLOCKS YOUR MOUSE CLICK-AND-DRAG!
+          PointerDeviceKind.trackpad,
+        },
       ),
-      home: Container(),
-    );
-  }
-}
-
-  class MyHomePage extends StatefulWidget {
-    const MyHomePage({super.key, required this.title});
-
-    final String title;
-
-    @override
-    _MyHomePageState createState() => _MyHomePageState();
-  }
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              'You have pushed the button this many times:',
-            ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: Icon(Icons.add),
-      ),
+      home: const HomeScreen(),
     );
   }
 }
