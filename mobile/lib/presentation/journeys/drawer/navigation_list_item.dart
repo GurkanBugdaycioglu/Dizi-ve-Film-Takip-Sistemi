@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/common/constants/size_constants.dart';
-import 'package:mobile/common/extensions/size_extensions.dart';
+
+import '../../../common/constants/size_constants.dart';
+import '../../../common/extensions/size_extensions.dart';
 
 class NavigationListItem extends StatelessWidget {
   final String title;
-  final VoidCallback onPressed;
+  final Function() onPressed;
 
   const NavigationListItem({
     super.key,
@@ -20,7 +21,7 @@ class NavigationListItem extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
+              color: Theme.of(context).primaryColor.withOpacity(0.7),
               blurRadius: 2,
             ),
           ],
@@ -35,7 +36,7 @@ class NavigationListItem extends StatelessWidget {
 
 class NavigationSubListItem extends StatelessWidget {
   final String title;
-  final VoidCallback onPressed;
+  final Function() onPressed;
 
   const NavigationSubListItem({
     super.key,
@@ -51,15 +52,13 @@ class NavigationSubListItem extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
+              color: Theme.of(context).primaryColor.withOpacity(0.7),
               blurRadius: 2,
             ),
           ],
         ),
         child: ListTile(
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: Sizes.p32.w.toDouble(),
-          ),
+          contentPadding: EdgeInsets.symmetric(horizontal: Sizes.p32.w),
           title: Text(title, style: Theme.of(context).textTheme.titleMedium),
         ),
       ),

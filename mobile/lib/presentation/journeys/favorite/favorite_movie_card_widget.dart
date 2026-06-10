@@ -1,0 +1,62 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../common/constants/route_constants.dart';
+import '../../../common/constants/size_constants.dart';
+import '../../../common/extensions/size_extensions.dart';
+import '../../../data/core/api_constants.dart';
+import '../../../domain/entities/movie_entity.dart';
+import '../../blocs/favorite/favorite_cubit.dart';
+import '../movie_detail/movie_detail_arguments.dart';
+
+class FavoriteMovieCardWidget extends StatelessWidget {
+  final MovieEntity movie;
+
+  const FavoriteMovieCardWidget({super.key, required this.movie});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(bottom: Sizes.p8.h),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Sizes.p8.w),
+      ),
+      child: GestureDetector(
+        onTap: () {
+          Navigator.of(context).pushNamed(
+            RouteList.movieDetail,
+            arguments: MovieDetailArguments(movie.id),
+          );
+        },
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(Sizes.p8.w),
+          child: Stack(
+            children: <Widget>[
+              CachedNetworkImage(
+                imageUrl: '${ApiConstants.baseimageurl}${movie.posterPath}',
+                fit: BoxFit.cover,
+                width: Sizes.p100.h,
+              ),
+              Align(
+                alignment: Alignment.topRight,
+                child: GestureDetector(
+                  onTap: () =>
+                      context.read<FavoriteCubit>().deleteMovie(movie.id),
+                  child: Padding(
+                    padding: EdgeInsets.all(Sizes.p12.w),
+                    child: Icon(
+                      Icons.delete,
+                      size: Sizes.p12.h,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

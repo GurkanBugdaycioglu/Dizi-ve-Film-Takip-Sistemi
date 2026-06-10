@@ -1,36 +1,33 @@
-import 'package:mobile/data/models/movie_model.dart';
+import 'movie_model.dart';
 
 class MoviesResultModel {
-  int? page;
-  List<MovieModel>? results;
-  int? totalPages;
-  int? totalResults;
+  late final List<MovieModel> movies;
 
-  List<MovieModel> get movies => results ?? [];
+  MoviesResultModel({required this.movies});
 
-  MoviesResultModel(
-      {this.page, this.results, this.totalPages, this.totalResults});
-
-  MoviesResultModel.fromJson(Map<String, dynamic> json) {
-    page = json['page'];
+  factory MoviesResultModel.fromJson(Map<String, dynamic> json) {
+    var movies = List<MovieModel>.empty(growable: true);
     if (json['results'] != null) {
-      results = <MovieModel>[];
       json['results'].forEach((v) {
-        results!.add(MovieModel.fromJson(v));
+        final movieModel = MovieModel.fromJson(v);
+        if (_isValidMovie(movieModel)) {
+          movies.add(movieModel);
+        }
       });
     }
-    totalPages = json['total_pages'];
-    totalResults = json['total_results'];
+    return MoviesResultModel(movies: movies);
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['page'] = page;
-    if (results != null) {
-      data['results'] = results!.map((v) => v.toJson()).toList();
-    }
-    data['total_pages'] = totalPages;
-    data['total_results'] = totalResults;
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['results'] = this.movies.map((v) => v.toJson()).toList();
     return data;
   }
+}
+
+bool _isValidMovie(MovieModel movieModel) {
+  return movieModel.id != -1 &&
+      movieModel.title.isNotEmpty &&
+      movieModel.backdropPath.isNotEmpty &&
+      movieModel.posterPath.isNotEmpty;
 }

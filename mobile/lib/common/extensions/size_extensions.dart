@@ -1,9 +1,9 @@
 import 'package:mobile/common/screenutil/screenutil.dart';
 
-extension SizeExtensions on num {
-  num get w => ScreenUtil().setWidth(this).toDouble();
+extension SizeExtensions on double {
+  double get w => ScreenUtil().setWidth(this);
 
-  num get h => ScreenUtil().setHeight(this).toDouble();
+  double get h => ScreenUtil().setHeight(this);
 
-  num get sp => ScreenUtil().setSp(this).toDouble();
+  double get sp => ScreenUtil().setSp(this);
 }

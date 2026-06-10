@@ -1,28 +1,26 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mobile/common/constants/size_constants.dart';
-import 'package:mobile/common/extensions/size_extensions.dart';
-import 'package:mobile/common/screenutil/screenutil.dart';
-import 'package:mobile/domain/entities/movie_entity.dart';
-import 'package:mobile/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
-import 'package:mobile/presentation/journeys/home/movie_carousel/animated_movie_card_widget.dart';
+
+import '../../../../common/constants/size_constants.dart';
+import '../../../../common/extensions/size_extensions.dart';
+import '../../../../common/screenutil/screenutil.dart';
+import '../../../../domain/entities/movie_entity.dart';
+import '../../../blocs/movie_backdrop/movie_backdrop_cubit.dart';
+import 'animated_movie_card_widget.dart';
 
 class MoviePageView extends StatefulWidget {
   final List<MovieEntity> movies;
   final int initialPage;
 
-  const MoviePageView({
-    super.key,
-    required this.movies,
-    required this.initialPage,
-  }) : assert(initialPage >= 0, 'initialPage cannot be less than 0');
+  const MoviePageView({super.key, required this.movies, this.initialPage = 0})
+    : assert(initialPage >= 0, 'initialPage cannot be less than 0');
 
   @override
-  State<MoviePageView> createState() => _MoviePageViewState();
+  _MoviePageViewState createState() => _MoviePageViewState();
 }
 
 class _MoviePageViewState extends State<MoviePageView> {
-  late PageController _pageController;
+  late PageController? _pageController;
 
   @override
   void initState() {
@@ -36,14 +34,14 @@ class _MoviePageViewState extends State<MoviePageView> {
 
   @override
   void dispose() {
-    _pageController.dispose();
+    _pageController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: Sizes.p10.h.toDouble()),
+      margin: EdgeInsets.symmetric(vertical: Sizes.p10.h),
       height: ScreenUtil().screenHeight * 0.35,
       child: PageView.builder(
         controller: _pageController,
@@ -51,7 +49,7 @@ class _MoviePageViewState extends State<MoviePageView> {
           final MovieEntity movie = widget.movies[index];
           return AnimatedMovieCardWidget(
             index: index,
-            pageController: _pageController,
+            pageController: _pageController!,
             movieId: movie.id,
             posterPath: movie.posterPath,
           );
@@ -59,9 +57,9 @@ class _MoviePageViewState extends State<MoviePageView> {
         pageSnapping: true,
         itemCount: widget.movies.length,
         onPageChanged: (index) {
-          BlocProvider.of<MovieBackdropBloc>(
+          BlocProvider.of<MovieBackdropCubit>(
             context,
-          ).add(MovieBackdropChangedEvent(widget.movies[index]));
+          ).backdropChanged(widget.movies[index]);
         },
       ),
     );

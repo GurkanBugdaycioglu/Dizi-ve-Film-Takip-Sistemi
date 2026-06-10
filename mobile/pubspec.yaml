@@ -40,6 +40,11 @@ dependencies:
   flutter_svg: ^2.0.10
   cached_network_image: ^3.4.1
   wiredash: ^2.6.0
+  hive_ce: ^2.0.0
+  path_provider: ^2.1.5
+  youtube_player_iframe: any
+  youtube_player_flutter: any
+  rive: ^0.13.0
   flutter_localizations:
     sdk: flutter
 
@@ -49,6 +54,13 @@ dependencies:
   bloc: ^9.2.1
 
 dev_dependencies:
+  hive_ce_generator: ^1.11.0
+  build_runner: ^2.4.0
+  test: ^1.25.0
+  bloc_test: any
+  mockito: ^5.4.0
+  flutter_launcher_icons: ^0.14.0
+
   flutter_test:
     sdk: flutter
 
@@ -78,6 +90,7 @@ flutter:
     - assets/svgs/
     - assets/pngs/
     - assets/languages/
+    - assets/animations/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

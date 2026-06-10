@@ -1,10 +1,11 @@
-import 'package:flutter/widgets.dart';
-import 'package:mobile/common/screenutil/screenutil.dart';
-import 'package:mobile/domain/entities/movie_entity.dart';
-import 'package:mobile/presentation/journeys/home/movie_carousel/movie_backdrop_widget.dart';
-import 'package:mobile/presentation/journeys/home/movie_carousel/movie_data_widget.dart';
-import 'package:mobile/presentation/journeys/home/movie_carousel/movie_page_view.dart';
-import 'package:mobile/presentation/widgets/movie_app_bar.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../domain/entities/movie_entity.dart';
+import '../../../widgets/movie_app_bar.dart';
+import '../../../widgets/separator.dart';
+import 'movie_backdrop_widget.dart';
+import 'movie_data_widget.dart';
+import 'movie_page_view.dart';
 
 class MovieCarouselWidget extends StatelessWidget {
   final List<MovieEntity> movies;
@@ -13,7 +14,7 @@ class MovieCarouselWidget extends StatelessWidget {
   const MovieCarouselWidget({
     super.key,
     required this.movies,
-    required this.defaultIndex,
+    this.defaultIndex = 0,
   }) : assert(defaultIndex >= 0, 'defaultIndex cannot be less than 0');
 
   @override
@@ -23,12 +24,11 @@ class MovieCarouselWidget extends StatelessWidget {
       children: [
         MovieBackdropWidget(),
         Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
             MovieAppBar(),
-            SizedBox(height: ScreenUtil().screenHeight * 0.03),
             MoviePageView(movies: movies, initialPage: defaultIndex),
             MovieDataWidget(),
+            Separator(),
           ],
         ),
       ],

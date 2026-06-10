@@ -1,9 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:mobile/common/constants/size_constants.dart';
-import 'package:mobile/common/extensions/size_extensions.dart';
-import 'package:mobile/common/extensions/string_extensions.dart';
-import 'package:mobile/data/core/api_constants.dart';
+
+import '../../../../common/constants/route_constants.dart';
+import '../../../../common/constants/size_constants.dart';
+import '../../../../common/extensions/size_extensions.dart';
+import '../../../../common/extensions/string_extensions.dart';
+import '../../../../data/core/api_constants.dart';
+import '../../movie_detail/movie_detail_arguments.dart';
 
 class MovieTabCardWidget extends StatelessWidget {
   final int movieId;
@@ -19,13 +22,18 @@ class MovieTabCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        Navigator.of(context).pushNamed(
+          RouteList.movieDetail,
+          arguments: MovieDetailArguments(movieId),
+        );
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           Expanded(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(Sizes.p16.w.toDouble()),
+              borderRadius: BorderRadius.circular(Sizes.p16.w),
               child: CachedNetworkImage(
                 imageUrl: '${ApiConstants.baseimageurl}$posterPath',
                 fit: BoxFit.cover,
@@ -33,7 +41,7 @@ class MovieTabCardWidget extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(top: Sizes.p4.h.toDouble()),
+            padding: EdgeInsets.only(top: Sizes.p4.h),
             child: Text(
               title.intelliTrim(),
               maxLines: 1,

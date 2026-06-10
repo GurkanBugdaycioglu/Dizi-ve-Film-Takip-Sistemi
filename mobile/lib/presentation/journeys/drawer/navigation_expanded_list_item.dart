@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/presentation/journeys/drawer/navigation_list_item.dart';
+
+import 'navigation_list_item.dart';
 
 class NavigationExpandedListItem extends StatelessWidget {
   final String title;
-  final Function onPressed;
+  final Function(int index) onPressed;
   final List<String> children;
 
   const NavigationExpandedListItem({
@@ -19,7 +20,7 @@ class NavigationExpandedListItem extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
+            color: Theme.of(context).primaryColor.withOpacity(0.7),
             blurRadius: 2,
           ),
         ],

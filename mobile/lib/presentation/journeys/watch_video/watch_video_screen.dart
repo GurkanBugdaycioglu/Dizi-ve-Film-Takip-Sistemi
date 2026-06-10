@@ -1,0 +1,101 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+
+import '../../../common/constants/size_constants.dart';
+import '../../../common/constants/translation_constants.dart';
+import '../../../common/extensions/size_extensions.dart';
+import '../../../common/extensions/string_extensions.dart';
+import '../../../domain/entities/video_entity.dart';
+import 'watch_video_arguments.dart';
+
+class WatchVideoScreen extends StatefulWidget {
+  final WatchVideoArguments watchVideoArguments;
+
+  const WatchVideoScreen({super.key, required this.watchVideoArguments});
+
+  @override
+  _WatchVideoScreenState createState() => _WatchVideoScreenState();
+}
+
+class _WatchVideoScreenState extends State<WatchVideoScreen> {
+  late List<VideoEntity> _videos;
+  late YoutubePlayerController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _videos = widget.watchVideoArguments.videos;
+    _controller = YoutubePlayerController.fromVideoId(
+      videoId: _videos[0].key,
+      autoPlay: true,
+      params: const YoutubePlayerParams(
+        mute: true,
+        showControls: true,
+        showFullscreenButton: true,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(TranslationConstants.watchTrailers.t(context)),
+      ),
+      body: Column(
+        children: [
+          YoutubePlayer(controller: _controller, aspectRatio: 16 / 9),
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  for (int i = 0; i < _videos.length; i++)
+                    Container(
+                      height: Sizes.p60.h,
+                      padding: EdgeInsets.symmetric(vertical: Sizes.p8.h),
+                      child: Row(
+                        children: <Widget>[
+                          GestureDetector(
+                            onTap: () {
+                              _controller.loadVideoById(
+                                videoId: _videos[i].key,
+                              );
+                            },
+                            child: CachedNetworkImage(
+                              width: Sizes.p200.w,
+                              imageUrl: YoutubePlayerController.getThumbnail(
+                                videoId: _videos[i].key,
+                                quality: ThumbnailQuality.high,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: Sizes.p8.w,
+                              ),
+                              child: Text(
+                                _videos[i].title,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,54 +1,58 @@
 import 'package:flutter/material.dart' hide NavigationDrawer;
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mobile/di/get_it.dart';
-import 'package:mobile/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
-import 'package:mobile/presentation/blocs/movie_carousel/movie_carousel_bloc.dart';
-import 'package:mobile/presentation/blocs/movie_tabbed/movie_tabbed_bloc.dart';
-import 'package:mobile/presentation/journeys/home/movie_carousel/movie_carousel_widget.dart';
-import 'package:mobile/presentation/journeys/home/movie_tabbed/movie_tabbed_widget.dart';
-import 'package:mobile/presentation/journeys/drawer/navigation_drawer.dart';
+
+import '../../../di/get_it.dart';
+import '../../blocs/movie_backdrop/movie_backdrop_cubit.dart';
+import '../../blocs/movie_carousel/movie_carousel_cubit.dart';
+import '../../blocs/movie_tabbed/movie_tabbed_cubit.dart';
+import '../../blocs/search_movie/search_movie_cubit.dart';
+import '../../widgets/app_error_widget.dart';
+import '../drawer/navigation_drawer.dart';
+import 'movie_carousel/movie_carousel_widget.dart';
+import 'movie_tabbed/movie_tabbed_widget.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
-
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  _HomeScreenState createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late MovieCarouselBloc movieCarouselBloc;
-  late MovieBackdropBloc movieBackdropBloc;
-  late MovieTabbedBloc movieTabbedBloc;
+  late MovieCarouselCubit movieCarouselCubit;
+  late MovieBackdropCubit movieBackdropCubit;
+  late MovieTabbedCubit movieTabbedCubit;
+  late SearchMovieCubit searchMovieCubit;
 
   @override
   void initState() {
     super.initState();
-    movieCarouselBloc = getItInstance<MovieCarouselBloc>();
-    movieBackdropBloc = movieCarouselBloc.movieBackdropBloc;
-    movieTabbedBloc = getItInstance<MovieTabbedBloc>();
-    movieCarouselBloc.add(CarouselLoadEvent());
+    movieCarouselCubit = getItInstance<MovieCarouselCubit>();
+    movieBackdropCubit = movieCarouselCubit.movieBackdropCubit;
+    movieTabbedCubit = getItInstance<MovieTabbedCubit>();
+    searchMovieCubit = getItInstance<SearchMovieCubit>();
+    movieCarouselCubit.loadCarousel();
   }
 
   @override
   void dispose() {
     super.dispose();
-    movieCarouselBloc.close();
-    movieBackdropBloc.close();
-    movieTabbedBloc.close();
+    movieCarouselCubit.close();
+    movieBackdropCubit.close();
+    movieTabbedCubit.close();
+    searchMovieCubit.close();
   }
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => movieCarouselBloc),
-        BlocProvider(create: (context) => movieBackdropBloc),
-        BlocProvider(create: (context) => movieTabbedBloc),
+        BlocProvider(create: (context) => movieCarouselCubit),
+        BlocProvider(create: (context) => movieBackdropCubit),
+        BlocProvider(create: (context) => movieTabbedCubit),
+        BlocProvider.value(value: searchMovieCubit),
       ],
       child: Scaffold(
         drawer: const NavigationDrawer(),
-        body: BlocBuilder<MovieCarouselBloc, MovieCarouselState>(
-          bloc: movieCarouselBloc,
+        body: BlocBuilder<MovieCarouselCubit, MovieCarouselState>(
           builder: (context, state) {
             if (state is MovieCarouselLoaded) {
               return Stack(
@@ -68,6 +72,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: MovieTabbedWidget(),
                   ),
                 ],
+              );
+            } else if (state is MovieCarouselError) {
+              return AppErrorWidget(
+                onPressed: () => movieCarouselCubit.loadCarousel(),
+                errorType: state.errorType,
               );
             }
             return const SizedBox.shrink();

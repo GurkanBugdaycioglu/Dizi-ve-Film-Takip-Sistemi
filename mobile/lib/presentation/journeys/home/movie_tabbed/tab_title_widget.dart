@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/common/constants/size_constants.dart';
-import 'package:mobile/common/extensions/size_extensions.dart';
-import 'package:mobile/common/extensions/string_extensions.dart';
-import 'package:mobile/presentation/themes/theme_text.dart';
-import 'package:mobile/presentation/themes/theme_color.dart';
+
+import '../../../../common/constants/size_constants.dart';
+import '../../../../common/extensions/size_extensions.dart';
+import '../../../../common/extensions/string_extensions.dart';
+import '../../../themes/theme_color.dart';
+import '../../../themes/theme_text.dart';
 
 class TabTitleWidget extends StatelessWidget {
   final String title;
-  final VoidCallback onTap;
+  final Function() onTap;
   final bool isSelected;
 
   const TabTitleWidget({
@@ -27,14 +28,14 @@ class TabTitleWidget extends StatelessWidget {
           border: Border(
             bottom: BorderSide(
               color: isSelected ? AppColor.royalBlue : Colors.transparent,
-              width: Sizes.p1.h.toDouble(),
+              width: Sizes.p1.h,
             ),
           ),
         ),
         child: Text(
-          title.t(context),
+          title.t(context), //'popular', 'now', 'soon'
           style: isSelected
-              ? Theme.of(context).textTheme.royalBlueSubtitle1
+              ? Theme.of(context).textTheme.royalBluetitleMedium
               : Theme.of(context).textTheme.titleMedium,
         ),
       ),

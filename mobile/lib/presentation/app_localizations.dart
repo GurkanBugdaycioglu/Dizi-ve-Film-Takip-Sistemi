@@ -2,21 +2,16 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile/common/constants/languages.dart';
+
+import '../common/constants/languages.dart';
 
 class AppLocalizations {
   final Locale locale;
 
   AppLocalizations(this.locale);
 
-  static AppLocalizations of(BuildContext context) {
-    final instance = Localizations.of<AppLocalizations>(
-      context,
-      AppLocalizations,
-    );
-    assert(instance != null, 'No AppLocalizations found in context');
-    return instance!;
-  }
+  static AppLocalizations? of(context) =>
+      Localizations.of<AppLocalizations>(context, AppLocalizations);
 
   late Map<String, String> _localizedStrings;
 
@@ -33,8 +28,8 @@ class AppLocalizations {
     return true;
   }
 
-  String translate(String key) {
-    return _localizedStrings[key] ?? key;
+  String? translate(String key) {
+    return _localizedStrings[key];
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =

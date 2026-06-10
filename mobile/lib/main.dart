@@ -1,38 +1,21 @@
 import 'dart:async';
-
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile/di/get_it.dart' as get_it;
-import 'package:mobile/presentation/journeys/home/home_screen.dart';
-import 'package:mobile/presentation/movie_app.dart';
+import 'package:hive_ce/hive_ce.dart';
+import 'package:path_provider/path_provider.dart' as path_provider;
 
-void main() {
+import 'data/tables/movie_table.dart';
+import 'di/get_it.dart' as get_it;
+import 'presentation/movie_app.dart';
+
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   unawaited(
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]),
   );
+  final appDocumentDir = await path_provider.getApplicationDocumentsDirectory();
+  Hive.init(appDocumentDir.path);
+  Hive.registerAdapter(MovieTableAdapter());
   unawaited(get_it.init());
   runApp(MovieApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Movie App',
-      debugShowCheckedModeBanner: false,
-      // 💡 This block tells the Windows engine to listen to mouse drags as touch inputs
-      scrollBehavior: const MaterialScrollBehavior().copyWith(
-        dragDevices: {
-          PointerDeviceKind.touch, // Hand tracking (Mobile)
-          PointerDeviceKind.mouse, // 👈 THIS UNLOCKS YOUR MOUSE CLICK-AND-DRAG!
-          PointerDeviceKind.trackpad,
-        },
-      ),
-      home: const HomeScreen(),
-    );
-  }
 }

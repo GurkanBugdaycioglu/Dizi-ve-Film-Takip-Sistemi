@@ -3,15 +3,15 @@ import 'dart:ui';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:mobile/common/constants/size_constants.dart';
-import 'package:mobile/common/screenutil/screenutil.dart';
-import 'package:mobile/common/extensions/size_extensions.dart';
-import 'package:mobile/data/core/api_constants.dart';
-import 'package:mobile/presentation/blocs/movie_backdrop/movie_backdrop_bloc.dart';
+
+import '../../../../common/constants/size_constants.dart';
+import '../../../../common/extensions/size_extensions.dart';
+import '../../../../common/screenutil/screenutil.dart';
+import '../../../../data/core/api_constants.dart';
+import '../../../../domain/entities/movie_entity.dart';
+import '../../../blocs/movie_backdrop/movie_backdrop_cubit.dart';
 
 class MovieBackdropWidget extends StatelessWidget {
-  const MovieBackdropWidget({super.key});
-
   @override
   Widget build(BuildContext context) {
     return FractionallySizedBox(
@@ -19,23 +19,20 @@ class MovieBackdropWidget extends StatelessWidget {
       heightFactor: 0.7,
       child: ClipRRect(
         borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(Sizes.p40.w.toDouble()),
+          bottom: Radius.circular(Sizes.p40.w),
         ),
         child: Stack(
           children: <Widget>[
             FractionallySizedBox(
               heightFactor: 1,
               widthFactor: 1,
-              child: BlocBuilder<MovieBackdropBloc, MovieBackdropState>(
-                builder: (context, state) {
-                  if (state is MovieBackdropChanged) {
-                    return CachedNetworkImage(
-                      imageUrl:
-                          '${ApiConstants.baseimageurl}${state.movie.backdropPath}',
-                      fit: BoxFit.fitHeight,
-                    );
-                  }
-                  return const SizedBox.shrink();
+              child: BlocBuilder<MovieBackdropCubit, MovieEntity?>(
+                builder: (context, movie) {
+                  return CachedNetworkImage(
+                    imageUrl:
+                        '${ApiConstants.baseimageurl}${movie?.backdropPath}',
+                    fit: BoxFit.fitHeight,
+                  );
                 },
               ),
             ),
