@@ -1,4 +1,4 @@
-import { getPreferredTheme, setPreferredTheme } from '../utils/storage.js?v=2';
+import { getPreferredTheme, setPreferredTheme } from '../utils/storage.js';
 
 export function initThemeToggle() {
     const ball = document.querySelector('.toggle-ball');

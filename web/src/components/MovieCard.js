@@ -1,4 +1,4 @@
-import { isMovieInWatchlist } from '../utils/storage.js?v=2';
+import { isMovieInWatchlist } from '../utils/storage.js';
 
 function escapeText(value = '') {
     return String(value)

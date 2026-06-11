@@ -21,3 +21,17 @@ export async function fetchMovieDetails(movieId) {
         return null;
     }
 }
+
+export async function searchMovies(query) {
+    if (!query.trim()) return [];
+    try {
+        const response = await fetch(
+            `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(query)}&include_adult=false`
+        );
+        const data = await response.json();
+        return data.results || [];
+    } catch (error) {
+        console.error('Search failed:', error);
+        return [];
+    }
+}

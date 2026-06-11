@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/layout.css">
     <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/auth.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sen:wght@400..800&display=swap" rel="stylesheet">
     <title>Movie Tracker</title>
@@ -31,13 +32,9 @@
                 <div class="profile-info">
                     <img class="profile-picture" src="assets/icons/profile.svg" alt="Profile">
                     <div class="profile-text-container">
-                        <span class="profile-text" id="profile-username">Username</span>
-                        <button id="login-username-btn" class="login-username-btn" type="button" aria-label="Set temporary username">Set name</button>
-                        <i class="icon-dropdown"></i>
-                        <div id="temp-login-card" class="temp-login-card hidden">
-                            <input id="temp-username-input" class="temp-username-input" type="text" placeholder="Type any username" maxlength="24" />
-                            <button id="temp-login-submit" class="temp-login-submit" type="button">Log in</button>
-                        </div>
+                        <span class="profile-text" id="profile-username">Guest</span>
+                        <!-- Sign in / Log out button — controlled by AuthModal.js -->
+                        <button id="login-username-btn" class="login-username-btn" type="button">Sign in</button>
                     </div>
                 </div>
                 <div class="toggle" id="theme-toggle">
@@ -52,9 +49,7 @@
     <div class="container">
         <div class="content-container">
             <div class="featured-content" id="hero-banner"></div>
-
-            <div id="movie-sections-wrapper">
-                </div>
+            <div id="movie-sections-wrapper"></div>
         </div>
     </div>
 
@@ -73,29 +68,7 @@
         <div id="watchlist-items"></div>
     </aside>
 
-    <script type="module" src="./src/main.js?v=2"></script>,
-    <script type="module">
-    // Import the functions you need from the SDKs you need
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-    import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-    // TODO: Add SDKs for Firebase products that you want to use
-    // https://firebase.google.com/docs/web/setup#available-libraries
-
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-        apiKey: "AIzaSyClUhkIrIdHqJh3azpIs_f31oxr5I4uTmA",
-        authDomain: "dizi-ve-film-takip-sistemi.firebaseapp.com",
-        projectId: "dizi-ve-film-takip-sistemi",
-        storageBucket: "dizi-ve-film-takip-sistemi.firebasestorage.app",
-        messagingSenderId: "828308227103",
-        appId: "1:828308227103:web:a491f223e8c7011071812a"
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    </script>
+    <script type="module" src="./src/main.js"></script>
 </body>
 </html>
+<link rel="stylesheet" href="styles/search.css">

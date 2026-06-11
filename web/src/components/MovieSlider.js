@@ -1,4 +1,4 @@
-import { createMovieCard } from './MovieCard.js?v=2';
+import { createMovieCard } from './MovieCard.js';
 
 export class MovieSlider {
     constructor(element) {
