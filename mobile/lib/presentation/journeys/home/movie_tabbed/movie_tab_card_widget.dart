@@ -33,7 +33,7 @@ class MovieTabCardWidget extends StatelessWidget {
         children: <Widget>[
           Expanded(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(Sizes.p16.w),
+              borderRadius: BorderRadius.circular(Sizes.p8.w),
               child: CachedNetworkImage(
                 imageUrl: '${ApiConstants.baseimageurl}$posterPath',
                 fit: BoxFit.cover,

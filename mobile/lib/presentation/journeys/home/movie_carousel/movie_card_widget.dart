@@ -21,8 +21,9 @@ class MovieCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       elevation: 32,
-      borderRadius: BorderRadius.circular(Sizes.p16.w),
+      borderRadius: BorderRadius.circular(Sizes.p8.w),
       child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
         onTap: () {
           Navigator.of(context).pushNamed(
             RouteList.movieDetail,
@@ -30,7 +31,7 @@ class MovieCardWidget extends StatelessWidget {
           );
         },
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(Sizes.p16.w),
+          borderRadius: BorderRadius.circular(Sizes.p8.w),
           child: CachedNetworkImage(
             imageUrl: '${ApiConstants.baseimageurl}$posterPath',
             fit: BoxFit.cover,

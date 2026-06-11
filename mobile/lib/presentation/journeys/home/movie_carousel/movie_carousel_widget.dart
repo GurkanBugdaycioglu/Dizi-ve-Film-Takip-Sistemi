@@ -22,7 +22,7 @@ class MovieCarouselWidget extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        MovieBackdropWidget(),
+        IgnorePointer(child: MovieBackdropWidget()),
         Column(
           children: [
             MovieAppBar(),

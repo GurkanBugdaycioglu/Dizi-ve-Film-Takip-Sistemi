@@ -11,7 +11,7 @@ class ThemeText {
   static TextTheme get _poppinsTextTheme => GoogleFonts.poppinsTextTheme();
 
   static TextStyle? get titleLarge => _poppinsTextTheme.titleLarge?.copyWith(
-    fontSize: Sizes.p20.sp,
+    fontSize: Sizes.p16.sp.clamp(12, 24),
     color: Colors.white,
   );
 
@@ -19,18 +19,18 @@ class ThemeText {
       ?.copyWith(fontSize: Sizes.p24.sp, color: Colors.white);
 
   static TextStyle? get titleMedium => _poppinsTextTheme.titleMedium?.copyWith(
-    fontSize: Sizes.p16.sp,
+    fontSize: Sizes.p14.sp.clamp(10, 20),
     color: Colors.white,
   );
 
   static TextStyle? get labelLarge => _poppinsTextTheme.labelLarge?.copyWith(
-    fontSize: Sizes.p14.sp,
+    fontSize: Sizes.p12.sp.clamp(8, 16),
     color: Colors.white,
   );
 
   static TextStyle? get bodyMedium => _poppinsTextTheme.bodyMedium?.copyWith(
     color: Colors.white,
-    fontSize: Sizes.p14.sp,
+    fontSize: Sizes.p12.sp.clamp(8, 16),
     wordSpacing: 0.25,
     letterSpacing: 0.25,
     height: 1.5,
@@ -38,7 +38,7 @@ class ThemeText {
 
   static TextStyle? get bodySmall => _poppinsTextTheme.bodySmall?.copyWith(
     color: AppColor.vulcan,
-    fontSize: Sizes.p14.sp,
+    fontSize: Sizes.p14.sp.clamp(10, 20),
     wordSpacing: 0.25,
     letterSpacing: 0.25,
     height: 1.5,

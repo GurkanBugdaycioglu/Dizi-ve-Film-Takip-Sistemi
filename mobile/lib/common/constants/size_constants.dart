@@ -22,11 +22,13 @@ class Sizes {
   static const double p56 = 56.0;
   static const double p60 = 60.0;
   static const double p64 = 64.0;
+  static const double p70 = 70.0;
   static const double p80 = 80.0;
   static const double p96 = 96.0;
   static const double p100 = 100.0;
   static const double p112 = 112.0;
   static const double p128 = 128.0;
+  static const double p140 = 140.0;
   static const double p160 = 160.0;
   static const double p192 = 192.0;
   static const double p200 = 200.0;

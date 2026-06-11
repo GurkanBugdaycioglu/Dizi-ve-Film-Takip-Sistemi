@@ -8,6 +8,8 @@ import '../../blocs/favorite/favorite_cubit.dart';
 import 'favorite_movie_grid_view.dart';
 
 class FavoriteScreen extends StatefulWidget {
+  const FavoriteScreen({super.key});
+
   @override
   _FavoriteScreenState createState() => _FavoriteScreenState();
 }

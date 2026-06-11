@@ -30,9 +30,13 @@ class Button extends StatelessWidget {
         ),
         borderRadius: BorderRadius.all(Radius.circular(Sizes.p20.w)),
       ),
-      padding: EdgeInsets.symmetric(horizontal: Sizes.p16.w),
+      height: Sizes.p48.h,
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(
+        horizontal: Sizes.p16.w,
+        vertical: Sizes.p12.h,
+      ),
       margin: EdgeInsets.symmetric(vertical: Sizes.p10.h),
-      height: Sizes.p16.h,
       child: TextButton(
         key: const ValueKey('main_button'),
         onPressed: isEnabled ? onPressed : null,

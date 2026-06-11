@@ -16,9 +16,10 @@ class MovieAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.only(
-        top: ScreenUtil().statusBarHeight + Sizes.p4.h,
+        top: ScreenUtil().statusBarHeight + Sizes.p16.h,
         left: Sizes.p16.w,
         right: Sizes.p16.w,
+        bottom: Sizes.p8.h,
       ),
       child: Row(
         children: <Widget>[
@@ -28,13 +29,13 @@ class MovieAppBar extends StatelessWidget {
             },
             icon: SvgPicture.asset(
               'assets/svgs/menu.svg',
-              height: Sizes.p12.h,
+              height: Sizes.p20.h,
               color: context.read<ThemeCubit>().state == Themes.dark
                   ? Colors.white
                   : AppColor.vulcan,
             ),
           ),
-          Expanded(child: Logo(height: Sizes.p14)),
+          Expanded(child: Logo(height: Sizes.p20.h)),
           IconButton(
             onPressed: () {
               showSearch(
@@ -49,7 +50,7 @@ class MovieAppBar extends StatelessWidget {
               color: context.read<ThemeCubit>().state == Themes.dark
                   ? Colors.white
                   : AppColor.vulcan,
-              size: Sizes.p12.h,
+              size: Sizes.p20.h,
             ),
           ),
         ],

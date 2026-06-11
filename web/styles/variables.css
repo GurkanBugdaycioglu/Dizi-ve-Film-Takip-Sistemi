@@ -1,0 +1,31 @@
+* {
+    margin: 0;
+    box-sizing: border-box; /* Fixed to prevent layout breaking */
+}
+
+:root {
+    --bg-main: #151515;
+    --text-main: white;
+    --navbar-bg: black;
+    --featured-bg: red;
+    --featured-gradient: linear-gradient(to bottom, rgba(0, 0, 0, 0), #151515);
+    --toggle-bg: white;
+    --toggle-ball-bg: black;
+}
+
+:root.light-theme {
+    --bg-main: white;
+    --text-main: black;
+    --navbar-bg: white;
+    --featured-bg: aqua;
+    --featured-gradient: linear-gradient(to bottom, rgba(0, 0, 0, 0), #FFFFFF);
+    --toggle-bg: black;
+    --toggle-ball-bg: white;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease;
+}

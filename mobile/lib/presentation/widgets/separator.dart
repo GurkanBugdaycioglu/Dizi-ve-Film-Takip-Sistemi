@@ -5,6 +5,8 @@ import '../../common/extensions/size_extensions.dart';
 import '../themes/theme_color.dart';
 
 class Separator extends StatelessWidget {
+  const Separator({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(

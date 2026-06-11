@@ -33,12 +33,13 @@ class MovieDetailCubit extends Cubit<MovieDetailState> {
     final Either<AppError, MovieDetailEntity> eitherResponse =
         await getMovieDetail(MovieParams(movieId));
 
-    emit(
-      eitherResponse.fold(
-        (l) => MovieDetailError(),
-        (r) => MovieDetailLoaded(r),
-      ),
-    );
+    eitherResponse.fold((l) => emit(MovieDetailError()), (r) {
+      emit(MovieDetailLoaded(r));
+      favoriteCubit.checkIfMovieFavorite(movieId);
+      castBloc.loadCast(movieId);
+      videosCubit.loadVideos(movieId);
+    });
+    loadingCubit.hide();
 
     favoriteCubit.checkIfMovieFavorite(movieId);
     castBloc.loadCast(movieId);

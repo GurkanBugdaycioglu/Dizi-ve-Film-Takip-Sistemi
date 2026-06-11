@@ -12,7 +12,7 @@ import '../../widgets/button.dart';
 import 'label_field_widget.dart';
 
 class LoginForm extends StatefulWidget {
-  const LoginForm({Key? key}) : super(key: key);
+  const LoginForm({super.key});
 
   @override
   _LoginFormState createState() => _LoginFormState();
@@ -56,7 +56,7 @@ class _LoginFormState extends State<LoginForm> {
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: Sizes.p32.w,
+          horizontal: Sizes.p16.w,
           vertical: Sizes.p24.h,
         ),
         child: Column(

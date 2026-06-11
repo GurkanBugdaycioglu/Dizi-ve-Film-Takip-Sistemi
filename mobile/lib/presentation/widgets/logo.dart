@@ -19,7 +19,7 @@ class Logo extends StatelessWidget {
       color: context.read<ThemeCubit>().state == Themes.dark
           ? Colors.white
           : AppColor.vulcan,
-      height: height.h,
+      height: height.h.clamp(1.0, double.infinity),
     );
   }
 }

@@ -12,6 +12,8 @@ import 'movie_carousel/movie_carousel_widget.dart';
 import 'movie_tabbed/movie_tabbed_widget.dart';
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
@@ -55,22 +57,16 @@ class _HomeScreenState extends State<HomeScreen> {
         body: BlocBuilder<MovieCarouselCubit, MovieCarouselState>(
           builder: (context, state) {
             if (state is MovieCarouselLoaded) {
-              return Stack(
-                fit: StackFit.expand,
+              return Column(
                 children: <Widget>[
-                  FractionallySizedBox(
-                    alignment: Alignment.topCenter,
-                    heightFactor: 0.6,
+                  Expanded(
+                    flex: 6,
                     child: MovieCarouselWidget(
                       movies: state.movies,
                       defaultIndex: state.defaultIndex,
                     ),
                   ),
-                  FractionallySizedBox(
-                    alignment: Alignment.bottomCenter,
-                    heightFactor: 0.4,
-                    child: MovieTabbedWidget(),
-                  ),
+                  Expanded(flex: 4, child: MovieTabbedWidget()),
                 ],
               );
             } else if (state is MovieCarouselError) {

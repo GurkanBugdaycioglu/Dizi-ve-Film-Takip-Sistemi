@@ -1,0 +1,120 @@
+.navbar {
+    width: 100%;
+    height: 60px;
+    background-color: var(--navbar-bg);
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 60px;
+    height: 100%;
+    color: var(--text-main);
+    font-family: 'Sen', sans-serif;
+}
+
+.container {
+    background-color: var(--bg-main);
+    min-height: calc(100vh - 50px);
+}
+
+.movie-list-container {
+    padding: 30px;
+}
+
+.movie-list-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-list {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-list-item {
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 24px; 
+}
+
+.menu-list-item.active {
+    border-bottom: 2px solid var(--text-main);
+}
+
+.searchbar-container {
+    flex-grow: 1;
+    max-width: 400px;
+    margin: 0 30px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #444;
+    background-color: #222;
+    color: white;
+    outline: none;
+}
+
+.profile-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile-picture {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.toggle { 
+    width: 50px;
+    height: 25px;
+    background-color: var(--toggle-bg);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+.toggle-ball {
+    width: 21px;
+    height: 21px;
+    background-color: var(--toggle-ball-bg);
+    border-radius: 50%;
+    position: absolute;
+    left: 2px;
+    transition: transform 0.3s ease;
+}
+
+.toggle-ball.active {
+    transform: translateX(25px);
+}
+
+.toggle-icon {
+    font-size: 11px;
+}
+
+@media only screen and (max-width: 940px) {
+    .menu-container {
+        display: none;
+    }
+}

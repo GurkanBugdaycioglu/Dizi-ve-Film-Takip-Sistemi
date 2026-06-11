@@ -18,8 +18,9 @@ class MovieListViewBuilder extends StatelessWidget {
         shrinkWrap: true,
         itemCount: movies.length,
         scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: Sizes.p4.w),
         separatorBuilder: (context, index) {
-          return SizedBox(width: Sizes.p14.w);
+          return SizedBox(width: Sizes.p8.w);
         },
         itemBuilder: (context, index) {
           final MovieEntity movie = movies[index];

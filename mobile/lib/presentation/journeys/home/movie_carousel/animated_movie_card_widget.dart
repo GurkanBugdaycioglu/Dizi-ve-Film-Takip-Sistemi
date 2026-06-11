@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:mobile/common/constants/size_constants.dart';
-import 'package:mobile/common/extensions/size_extensions.dart';
 import 'package:mobile/common/screenutil/screenutil.dart';
 import 'package:mobile/presentation/journeys/home/movie_carousel/movie_card_widget.dart';
 
@@ -23,6 +22,9 @@ class AnimatedMovieCardWidget extends StatelessWidget {
     return AnimatedBuilder(
       animation: pageController,
       builder: (context, child) {
+        debugPrint(
+          'AnimatedBuilder rebuilding, hasAttached: ${pageController.hasClients}',
+        );
         double value = 1;
         if (pageController.position.haveDimensions) {
           value = (pageController.page! - index);
@@ -34,7 +36,7 @@ class AnimatedMovieCardWidget extends StatelessWidget {
                   Curves.easeIn.transform(value) *
                   ScreenUtil().screenHeight *
                   0.35,
-              width: Sizes.p224.w.toDouble(),
+              width: Sizes.p160,
               child: child,
             ),
           );
@@ -46,7 +48,7 @@ class AnimatedMovieCardWidget extends StatelessWidget {
                   Curves.easeIn.transform(index == 0 ? value : value * 0.5) *
                   ScreenUtil().screenHeight *
                   0.35,
-              width: Sizes.p224.w.toDouble(),
+              width: Sizes.p160,
               child: child,
             ),
           );

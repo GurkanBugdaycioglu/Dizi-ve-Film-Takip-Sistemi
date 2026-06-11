@@ -28,7 +28,7 @@ class LabelFieldWidget extends StatelessWidget {
         children: [
           Text(
             label.toUpperCase(),
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context).textTheme.titleMedium,
             textAlign: TextAlign.start,
           ),
           TextField(
@@ -36,7 +36,7 @@ class LabelFieldWidget extends StatelessWidget {
             obscureText: isPasswordField,
             obscuringCharacter: '*',
             controller: controller,
-            style: Theme.of(context).textTheme.titleLarge,
+            style: Theme.of(context).textTheme.titleMedium,
             decoration: InputDecoration(hintText: hintText),
           ),
         ],

@@ -28,7 +28,7 @@ class MovieDetailAppBar extends StatelessWidget {
             color: context.read<ThemeCubit>().state == Themes.dark
                 ? Colors.white
                 : AppColor.vulcan,
-            size: Sizes.p12.h,
+            size: Sizes.p24.h,
           ),
         ),
         BlocBuilder<FavoriteCubit, FavoriteState>(
@@ -47,7 +47,7 @@ class MovieDetailAppBar extends StatelessWidget {
                   color: context.read<ThemeCubit>().state == Themes.dark
                       ? Colors.white
                       : AppColor.vulcan,
-                  size: Sizes.p12.h,
+                  size: Sizes.p24.h,
                 ),
               );
             } else {
@@ -56,7 +56,7 @@ class MovieDetailAppBar extends StatelessWidget {
                 color: context.read<ThemeCubit>().state == Themes.dark
                     ? Colors.white
                     : AppColor.vulcan,
-                size: Sizes.p12.h,
+                size: Sizes.p24.h,
               );
             }
           },

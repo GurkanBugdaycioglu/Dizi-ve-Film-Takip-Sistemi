@@ -10,47 +10,48 @@ import '../../blocs/cast/cast_cubit.dart';
 import '../../themes/theme_text.dart';
 
 class CastWidget extends StatelessWidget {
+  const CastWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<CastCubit, CastState>(
       builder: (context, state) {
         if (state is CastLoaded) {
-          return Container(
-            height: Sizes.p100.h,
+          return SizedBox(
+            height: Sizes.p140.h,
             child: ListView.builder(
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
               itemCount: state.casts.length,
               itemBuilder: (context, index) {
                 final castEntity = state.casts[index];
-                return Container(
-                  height: Sizes.p100.h,
-                  width: Sizes.p160.w,
+                return SizedBox(
+                  width: Sizes.p100.w,
                   child: Card(
                     elevation: 1,
                     margin: EdgeInsets.symmetric(
-                      horizontal: Sizes.p8.w,
-                      vertical: Sizes.p4.h,
+                      horizontal: Sizes.p4.w,
+                      vertical: Sizes.p2.h,
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.all(
-                        Radius.circular(Sizes.p8.w),
+                        Radius.circular(Sizes.p4.w),
                       ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Expanded(
+                        SizedBox(
+                          height: Sizes.p80.h,
+                          width: double.infinity,
                           child: ClipRRect(
                             borderRadius: BorderRadius.vertical(
-                              top: Radius.circular(Sizes.p8.w),
+                              top: Radius.circular(Sizes.p4.w),
                             ),
                             child: CachedNetworkImage(
-                              height: Sizes.p100.h,
-                              width: Sizes.p160.w,
                               imageUrl:
                                   '${ApiConstants.baseimageurl}${castEntity.posterPath}',
-                              fit: BoxFit.fitWidth,
+                              fit: BoxFit.cover,
                             ),
                           ),
                         ),
@@ -68,8 +69,8 @@ class CastWidget extends StatelessWidget {
                         ),
                         Padding(
                           padding: EdgeInsets.only(
-                            left: Sizes.p8.w,
-                            right: Sizes.p8.w,
+                            left: Sizes.p2.w,
+                            right: Sizes.p2.w,
                             bottom: Sizes.p2.h,
                           ),
                           child: Text(

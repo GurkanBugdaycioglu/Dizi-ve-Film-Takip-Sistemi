@@ -21,7 +21,7 @@ class NavigationListItem extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).primaryColor.withOpacity(0.7),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
               blurRadius: 2,
             ),
           ],
@@ -52,13 +52,13 @@ class NavigationSubListItem extends StatelessWidget {
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(
-              color: Theme.of(context).primaryColor.withOpacity(0.7),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
               blurRadius: 2,
             ),
           ],
         ),
         child: ListTile(
-          contentPadding: EdgeInsets.symmetric(horizontal: Sizes.p32.w),
+          contentPadding: EdgeInsets.symmetric(horizontal: Sizes.p8.w),
           title: Text(title, style: Theme.of(context).textTheme.titleMedium),
         ),
       ),

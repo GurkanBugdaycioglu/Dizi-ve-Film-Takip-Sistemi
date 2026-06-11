@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&family=Sen:wght@400..800&display=swap" rel="stylesheet">
+    <title>Movie Tracker</title>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-container">
+            <div class="menu-container">
+                <ul class="menu-list">
+                    <li class="menu-list-item active" data-target="home">Home</li>
+                    <li class="menu-list-item" data-target="recommended">Recommended</li>
+                    <li class="menu-list-item" data-target="popular">Popular</li>
+                    <li class="menu-list-item" data-target="trends">Trends</li>
+                </ul>
+            </div>
+            <div class="searchbar-container">
+                <form id="search-form">
+                    <input type="text" id="search-input" placeholder="Search movies...">
+                </form>
+            </div>
+            <div class="profile-container">
+                <div class="profile-info">
+                    <img class="profile-picture" src="assets/icons/profile.svg" alt="Profile">
+                    <div class="profile-text-container">
+                        <span class="profile-text" id="profile-username">Username</span>
+                        <button id="login-username-btn" class="login-username-btn" type="button" aria-label="Set temporary username">Set name</button>
+                        <i class="icon-dropdown"></i>
+                        <div id="temp-login-card" class="temp-login-card hidden">
+                            <input id="temp-username-input" class="temp-username-input" type="text" placeholder="Type any username" maxlength="24" />
+                            <button id="temp-login-submit" class="temp-login-submit" type="button">Log in</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="toggle" id="theme-toggle">
+                    <i class="icon-moon toggle-icon"></i>
+                    <i class="icon-sun toggle-icon"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="content-container">
+            <div class="featured-content" id="hero-banner"></div>
+
+            <div id="movie-sections-wrapper">
+                </div>
+        </div>
+    </div>
+
+    <div id="movie-details-overlay" class="movie-details-overlay"></div>
+    <section id="movie-details-modal" class="movie-details-modal" aria-label="Movie details" aria-modal="true" role="dialog">
+        <button id="movie-details-close" class="movie-details-close" type="button" aria-label="Close movie details">&times;</button>
+        <div id="movie-details-content" class="movie-details-content"></div>
+    </section>
+
+    <div id="watchlist-overlay" class="watchlist-overlay"></div>
+    <aside id="watchlist-panel" class="watchlist-panel" aria-label="Watchlist panel">
+        <div class="watchlist-header">
+            <h2>Your Watchlist</h2>
+            <button id="watchlist-close" class="watchlist-close" type="button" aria-label="Close watchlist">&times;</button>
+        </div>
+        <div id="watchlist-items"></div>
+    </aside>
+
+    <script type="module" src="./src/main.js?v=2"></script>,
+    <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyClUhkIrIdHqJh3azpIs_f31oxr5I4uTmA",
+        authDomain: "dizi-ve-film-takip-sistemi.firebaseapp.com",
+        projectId: "dizi-ve-film-takip-sistemi",
+        storageBucket: "dizi-ve-film-takip-sistemi.firebasestorage.app",
+        messagingSenderId: "828308227103",
+        appId: "1:828308227103:web:a491f223e8c7011071812a"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    </script>
+</body>
+</html>

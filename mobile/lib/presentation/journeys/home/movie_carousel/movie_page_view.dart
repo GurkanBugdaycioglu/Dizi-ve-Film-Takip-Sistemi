@@ -20,46 +20,51 @@ class MoviePageView extends StatefulWidget {
 }
 
 class _MoviePageViewState extends State<MoviePageView> {
-  late PageController? _pageController;
+  late final PageController _pageController;
 
   @override
   void initState() {
     super.initState();
+
     _pageController = PageController(
       initialPage: widget.initialPage,
       keepPage: false,
-      viewportFraction: 0.7,
+      viewportFraction: 0.6,
     );
+
+    _pageController.addListener(() {
+      debugPrint('page = ${_pageController.page}');
+    });
   }
 
   @override
   void dispose() {
-    _pageController?.dispose();
+    _pageController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: Sizes.p10.h),
+      margin: EdgeInsets.symmetric(vertical: Sizes.p4.h),
       height: ScreenUtil().screenHeight * 0.35,
       child: PageView.builder(
         controller: _pageController,
-        itemBuilder: (context, index) {
-          final MovieEntity movie = widget.movies[index];
-          return AnimatedMovieCardWidget(
-            index: index,
-            pageController: _pageController!,
-            movieId: movie.id,
-            posterPath: movie.posterPath,
-          );
-        },
-        pageSnapping: true,
         itemCount: widget.movies.length,
+        pageSnapping: true,
         onPageChanged: (index) {
           BlocProvider.of<MovieBackdropCubit>(
             context,
           ).backdropChanged(widget.movies[index]);
+        },
+        itemBuilder: (context, index) {
+          final movie = widget.movies[index];
+          return AnimatedMovieCardWidget(
+            index: index,
+            pageController: _pageController,
+            movieId: movie.id,
+            posterPath: movie.posterPath,
+          );
         },
       ),
     );

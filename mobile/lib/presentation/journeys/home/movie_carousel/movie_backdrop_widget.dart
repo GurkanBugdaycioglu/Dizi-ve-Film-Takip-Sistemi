@@ -12,6 +12,8 @@ import '../../../../domain/entities/movie_entity.dart';
 import '../../../blocs/movie_backdrop/movie_backdrop_cubit.dart';
 
 class MovieBackdropWidget extends StatelessWidget {
+  const MovieBackdropWidget({super.key});
+
   @override
   Widget build(BuildContext context) {
     return FractionallySizedBox(
@@ -38,10 +40,12 @@ class MovieBackdropWidget extends StatelessWidget {
             ),
             BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 5.0, sigmaY: 5.0),
-              child: Container(
-                width: ScreenUtil().screenWidth,
-                height: 1,
-                color: Colors.transparent,
+              child: IgnorePointer(
+                child: Container(
+                  width: ScreenUtil().screenWidth,
+                  height: double.infinity,
+                  color: Colors.transparent,
+                ),
               ),
             ),
           ],

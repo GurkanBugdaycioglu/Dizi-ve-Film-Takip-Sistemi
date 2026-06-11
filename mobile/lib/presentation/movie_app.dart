@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -19,6 +20,8 @@ import 'themes/theme_text.dart';
 import 'wiredash_app.dart';
 
 class MovieApp extends StatefulWidget {
+  const MovieApp({super.key});
+
   @override
   _MovieAppState createState() => _MovieAppState();
 }
@@ -51,7 +54,6 @@ class _MovieAppState extends State<MovieApp> {
 
   @override
   Widget build(BuildContext context) {
-    ScreenUtil.init(context);
     return MultiBlocProvider(
       providers: [
         BlocProvider<LanguageCubit>.value(value: _languageCubit),
@@ -104,9 +106,11 @@ class _MovieAppState extends State<MovieApp> {
                         borderSide: BorderSide(color: Colors.grey),
                       ),
                     ),
-                    colorScheme: ColorScheme.fromSwatch().copyWith(
-                      secondary: AppColor.royalBlue,
-                    ),
+                    colorScheme:
+                        (theme == Themes.dark
+                                ? const ColorScheme.dark()
+                                : const ColorScheme.light())
+                            .copyWith(secondary: AppColor.royalBlue),
                   ),
                   supportedLocales: Languages.languages
                       .map((e) => Locale(e.code))
@@ -116,8 +120,27 @@ class _MovieAppState extends State<MovieApp> {
                     AppLocalizations.delegate,
                     GlobalMaterialLocalizations.delegate,
                     GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
                   ],
                   builder: (context, child) {
+                    ScreenUtil.init(
+                      context,
+                      designSize: const Size(360, 690),
+                      minTextAdapt: true,
+                      splitScreenMode: false,
+                    );
+                    if (!kIsWeb &&
+                        (defaultTargetPlatform == TargetPlatform.windows ||
+                            defaultTargetPlatform == TargetPlatform.macOS ||
+                            defaultTargetPlatform == TargetPlatform.linux)) {
+                      return Center(
+                        child: SizedBox(
+                          width: 360,
+                          height: 690,
+                          child: ClipRect(child: LoadingScreen(screen: child!)),
+                        ),
+                      );
+                    }
                     return LoadingScreen(screen: child!);
                   },
                   initialRoute: RouteList.initial,

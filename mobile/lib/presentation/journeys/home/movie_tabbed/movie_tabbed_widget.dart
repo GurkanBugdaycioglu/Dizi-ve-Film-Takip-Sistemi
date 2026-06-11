@@ -13,6 +13,8 @@ import 'movie_tabbed_constants.dart';
 import 'tab_title_widget.dart';
 
 class MovieTabbedWidget extends StatefulWidget {
+  const MovieTabbedWidget({super.key});
+
   @override
   _MovieTabbedWidgetState createState() => _MovieTabbedWidgetState();
 }
@@ -28,11 +30,6 @@ class _MovieTabbedWidgetState extends State<MovieTabbedWidget>
   void initState() {
     super.initState();
     movieTabbedCubit.movieTabChanged(currentTabIndex: currentTabIndex);
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 
   @override

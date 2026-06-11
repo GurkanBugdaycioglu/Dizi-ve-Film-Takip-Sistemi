@@ -20,7 +20,7 @@ class NavigationExpandedListItem extends StatelessWidget {
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).primaryColor.withOpacity(0.7),
+            color: Theme.of(context).primaryColor.withValues(alpha: 0.7),
             blurRadius: 2,
           ),
         ],

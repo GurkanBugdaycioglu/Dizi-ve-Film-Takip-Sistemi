@@ -1,15 +1,12 @@
 import 'dart:ui';
 
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 
 import '../../../common/constants/languages.dart';
 import '../../../domain/entities/language_entity.dart';
 import '../../../domain/entities/no_params.dart';
 import '../../../domain/usecases/get_preferred_language.dart';
 import '../../../domain/usecases/update_language.dart';
-
-part 'language_state.dart';
 
 class LanguageCubit extends Cubit<Locale> {
   final GetPreferredLanguage getPreferredLanguage;

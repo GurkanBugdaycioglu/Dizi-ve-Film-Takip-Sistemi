@@ -6,6 +6,8 @@ import '../../widgets/logo.dart';
 import 'login_form.dart';
 
 class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -15,7 +17,7 @@ class LoginScreen extends StatelessWidget {
           children: [
             Padding(
               padding: EdgeInsets.only(top: Sizes.p32.h),
-              child: Logo(key: const ValueKey('logo_key'), height: Sizes.p12.h),
+              child: Logo(key: const ValueKey('logo_key'), height: Sizes.p40.h),
             ),
             Expanded(child: LoginForm(key: const ValueKey('login_form_key'))),
           ],

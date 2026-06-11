@@ -16,14 +16,16 @@ class ScreenUtil {
 
   /// UI设计中手机尺寸 , dp
   /// Size of the phone in UI Design , dp
-  late Size _uiSize;
+  late Size _uiSize = defaultSize;
 
   ///屏幕方向
-  late Orientation _orientation;
+  late Orientation _orientation = Orientation.portrait;
 
-  late bool _minTextAdapt;
-  late MediaQueryData _data;
-  late bool _splitScreenMode;
+  late bool _minTextAdapt = false;
+  late MediaQueryData _data = MediaQueryData.fromView(
+    WidgetsBinding.instance.platformDispatcher.implicitView!,
+  );
+  late bool _splitScreenMode = false;
   FontSizeResolver? fontSizeResolver;
 
   ScreenUtil._();
